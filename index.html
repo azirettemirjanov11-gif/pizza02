@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crust &amp; Craft — Артизанальная Пиццерия</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Literata:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#ffb955",
+                    "on-surface": "#1a1c1c",
+                    "tertiary": "#5b5b5a",
+                    "background": "#f9f9f9",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed": "#410007",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffddb4",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#747373",
+                    "on-tertiary-container": "#fdfaf9",
+                    "on-primary-fixed-variant": "#92001d",
+                    "surface-bright": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#e4e2e1",
+                    "primary-fixed": "#ffdad8",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container": "#eeeeee",
+                    "surface-tint": "#bf0029",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#6b4500",
+                    "inverse-primary": "#ffb3b1",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-low": "#f3f3f3",
+                    "on-error-container": "#93000a",
+                    "primary": "#b90027",
+                    "on-surface-variant": "#5d3f3e",
+                    "outline": "#916e6d",
+                    "on-secondary-fixed": "#291800",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-container": "#feae2c",
+                    "on-primary-container": "#fffaf9",
+                    "primary-container": "#e31837",
+                    "inverse-surface": "#2f3131",
+                    "outline-variant": "#e6bdbb",
+                    "surface": "#f9f9f9",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "secondary": "#835500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "stack-sm": "8px",
+                    "container-max": "1280px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "caption": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Literata"],
+                    "headline-lg-mobile": ["Literata"],
+                    "headline-lg": ["Literata"],
+                    "headline-md": ["Literata"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            scroll-behavior: smooth;
+        }
+        .pizza-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(185, 0, 39, 0.08);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm h-20 flex justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto left-1/2 -translate-x-1/2">
+<div class="font-headline-md text-headline-md font-bold text-primary">Crust &amp; Craft</div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors duration-200" href="#">Menu</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Deals</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Rewards</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Locations</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 p-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="relative bg-primary text-on-primary px-4 py-2 rounded-lg flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+<span class="font-label-md text-label-md">Cart</span>
+</button>
+</div>
+</nav>
+<main class="mt-20">
+<!-- Hero Section -->
+<section class="relative h-[80vh] min-h-[600px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 hover:scale-105" data-alt="A top-down cinematic high-angle shot of a freshly baked artisanal pizza with bubbling mozzarella, vibrant red tomato sauce, and charred leopard spots on the crust. The pizza sits on a dark rustic wooden table inside a dimly lit boutique pizzeria. Warm golden light spills across the scene, highlighting the steam rising from the pizza. The visual style is premium, appetite-focused, and rustic modern." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvwCtbV3mbQbteIPUj5n41oMMEueOeSYBoZuVYzIeOnBwjipXfBS57inddW7LNZ-1PAflqrQq1rPneoHDoru2mhfxxzdHihRKmaJ2i8vgSDw2MmsS3bfvO9DIzK74lXPE4ANJz82Fcx8juGITelO7S99XEhtADqPuDUCEs9BOUAS4OpLLPPQxmVD36cndCo1bYt3BdNJJhMcPWD9-IB1h7_i8DFy32t2iD8pGqB1EHpnRhnmH0mWniVw')"></div>
+</div>
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-20 max-w-container-max">
+<div class="max-w-2xl text-white">
+<h1 class="font-display-lg text-display-lg md:text-[56px] mb-stack-md">Пицца, в которую влюбляются</h1>
+<p class="font-body-lg text-body-lg mb-stack-lg text-white/90">Свежайшие фермерские ингредиенты, авторские соусы и та самая хрустящая корочка из настоящей дровяной печи.</p>
+<div class="flex flex-wrap gap-stack-md">
+<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl transition-all active:scale-95 shadow-lg flex items-center gap-2" href="#menu">
+                            Выбрать пиццу
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white font-label-md text-label-md px-8 py-4 rounded-xl transition-all" href="#about">
+                            Наша история
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-24 bg-surface">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop max-w-container-max">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-secondary-fixed text-secondary flex items-center justify-center rounded-full mb-stack-md">
+<span class="material-symbols-outlined !text-[32px]" data-icon="timer">timer</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Быстрая доставка</h3>
+<p class="text-on-surface-variant">Горячая пицца у вашей двери за 30 минут или заказ за наш счет.</p>
+</div>
+<div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-primary-fixed text-primary flex items-center justify-center rounded-full mb-stack-md">
+<span class="material-symbols-outlined !text-[32px]" data-icon="eco">eco</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Фермерские продукты</h3>
+<p class="text-on-surface-variant">Только локальные продукты высшего качества от проверенных поставщиков.</p>
+</div>
+<div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+<div class="w-16 h-16 bg-tertiary-fixed text-tertiary flex items-center justify-center rounded-full mb-stack-md">
+<span class="material-symbols-outlined !text-[32px]" data-icon="outdoor_grill">outdoor_grill</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Авторские рецепты</h3>
+<p class="text-on-surface-variant">Уникальные сочетания вкусов, разработанные нашими шеф-поварами.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-24 bg-surface-container-low" id="menu">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop max-w-container-max">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-2">Наше Меню</h2>
+<p class="text-on-surface-variant">Выберите свой идеальный вкус сегодня</p>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md whitespace-nowrap">Все</button>
+<button class="bg-white text-on-surface-variant hover:bg-surface-variant px-6 py-2 rounded-full font-label-md text-label-md transition-colors whitespace-nowrap">Мясные</button>
+<button class="bg-white text-on-surface-variant hover:bg-surface-variant px-6 py-2 rounded-full font-label-md text-label-md transition-colors whitespace-nowrap">Вегетарианские</button>
+<button class="bg-white text-on-surface-variant hover:bg-surface-variant px-6 py-2 rounded-full font-label-md text-label-md transition-colors whitespace-nowrap">Острые</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="pizza-card bg-white rounded-2xl overflow-hidden border border-outline-variant/20 transition-all duration-300 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Close-up photograph of a classic Margherita pizza with vibrant green basil leaves, creamy white circles of fresh mozzarella, and a bright red tomato base. The crust is golden-brown with slight charring. Professional food photography with shallow depth of field, warm lighting, and a clean minimalist background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_-gQKsAC2DQ1hNhmHy6q3cs2dxMuN82iYSUJIqViOa3lUoplwivehppBOIU7GkXpmt5g7n27_oFkKDPn7eCbZAVo0On95maPoc6vEC4iCYuWEbsPu4dS9lMr0_ySTSjF7wvIT52bSAtL08VCRPhiJhTd1icm-NNtGEfDSb_iP4TQ8je3p1mMujvK3zbbPgIKU9N9429RlRUt02ZrQB_GrQxmYJYtxNoxS3p6BQcsIcipXPhyZU0ujuA')"></div>
+<div class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md px-3 py-1 rounded-full">Classic</div>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<h4 class="font-headline-md text-headline-md mb-2">Маргарита</h4>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Томаты Сан-Марцано, моцарелла фиор-ди-латте, свежий базилик и оливковое масло.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-md text-headline-md text-primary">590 ₽</span>
+<button class="border border-secondary text-secondary hover:bg-secondary-fixed/20 font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Настроить</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="pizza-card bg-white rounded-2xl overflow-hidden border border-outline-variant/20 transition-all duration-300 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Delicious Pepperoni pizza with crisp, cupped pepperoni slices glistening with a touch of oil over a bed of melted mozzarella cheese. The crust is thick and airy with artisanal char marks. Sharp high-contrast lighting emphasizing textures of the meat and cheese. Modern elevated casual food styling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLEwzJhKgp67Smez0k-oJxtArptzfqbeP5iZXNIvlsVPnKzAJA7AeNo8G3vsBhKLlmQsirF-NIVq0Y34wRPDwd2K8LRjX_PxDtw6FkmE4TOLzz7JLv9WkK3MLZfcca3U-Xz4TyWq_99P7hRIf8dyeWPJme-cm9krfjIyLSj6DQrdLZc1CMoBNSMj_BG6ITR7C52dZn99N5cfGMKCxEpOU-5dWZfM-Y_tbWoEyPxrn57hcvhUb1pEeodA')"></div>
+<div class="absolute top-4 left-4 bg-primary text-on-primary font-label-md text-label-md px-3 py-1 rounded-full">Best Seller</div>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<h4 class="font-headline-md text-headline-md mb-2">Пепперони</h4>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Пикантная пепперони, много моцареллы и наш фирменный томатный соус с травами.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-md text-headline-md text-primary">650 ₽</span>
+<button class="border border-secondary text-secondary hover:bg-secondary-fixed/20 font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Настроить</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="pizza-card bg-white rounded-2xl overflow-hidden border border-outline-variant/20 transition-all duration-300 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A gourmet Four Cheese pizza featuring a blend of gorgonzola, parmesan, mozzarella, and fontina. The cheeses are perfectly melted and golden-brown in spots. Topped with a sprig of fresh rosemary. Shot in a soft-focus studio setting with elegant neutral tones and a light-mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjRjy_i9R1g7apMntkRT0Q9diif0GAASYlkFZIO0Kk9d0c6gfWYx7NxJ_b5TBL1Y3F0I1VQzZa0tP5IHaq-UzwtM2UQY8pUTLAa3aPHfmUYbNwKSCnJ3vdxwnqcU88WheBUJ7s8hlFQcsf3puF2WHvazAewfrvBGUjcMauJwinFzZ7VSSVHYizaiYu1BQG1o_-BRBSFAKbdSk5BVXje8AGzLxmbgFavAecm2S7osVKazngowf0iRZzkQ')"></div>
+<div class="absolute top-4 left-4 bg-surface-container-highest text-on-surface font-label-md text-label-md px-3 py-1 rounded-full">Cheesy</div>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<h4 class="font-headline-md text-headline-md mb-2">Четыре сыра</h4>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Горгонзола, пармезан, моцарелла и чеддер на нежном сливочном соусе.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-md text-headline-md text-primary">720 ₽</span>
+<button class="border border-secondary text-secondary hover:bg-secondary-fixed/20 font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Настроить</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="pizza-card bg-white rounded-2xl overflow-hidden border border-outline-variant/20 transition-all duration-300 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A decadent Meat Deluxe pizza loaded with savory toppings including bacon, ground beef, ham, and spicy sausage. Garnish with red onions and peppers. The background shows a modern pizza oven's glow. High-quality food photography with rich reds and deep browns, emphasizing a hearty and indulgent feel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5SZd8eD8f43RKKpWGHvrA-bOCV-lULNN22m1JIgmuCDq95lgaIl8kIwEeGuv99MFgQypvO3BW6PfOV539vGHvJRhwpxFw7-CzvsjpOBsWu29Pbc30KY3dHrgFVDDQXikrTIuyOoX5LOJHJsQEMnv_Sb9yf-DB0oOTq21UjWq7ISOM3XgnKLSMHfcr2rlzgpbiOBGdrSkt5wRHpUEccdcFRtlNqztc6uUvyYnZBvwR79jCUSEaixrjFQ')"></div>
+<div class="absolute top-4 left-4 bg-error text-on-error font-label-md text-label-md px-3 py-1 rounded-full">Spicy</div>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<h4 class="font-headline-md text-headline-md mb-2">Мясная делюкс</h4>
+<p class="text-on-surface-variant text-sm mb-6 flex-grow">Бекон, острая чоризо, говядина и ветчина с красным луком и болгарским перцем.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-md text-headline-md text-primary">790 ₽</span>
+<button class="border border-secondary text-secondary hover:bg-secondary-fixed/20 font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Настроить</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full mt-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto text-on-surface">
+<!-- Brand Info -->
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md text-primary mb-4">Crust &amp; Craft</div>
+<p class="font-caption text-caption text-on-surface-variant opacity-80">Лучшая артизанальная пицца в вашем городе, приготовленная с любовью к традициям.</p>
+</div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md mb-2">Навигация</span>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Меню</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Доставка</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Акции</a>
+</div>
+<!-- Legal -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md mb-2">Документы</span>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Nutrition info</a>
+</div>
+<!-- Contact -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md mb-2">Связь</span>
+<p class="font-caption text-caption text-on-surface-variant opacity-80">+7 (999) 000-00-00</p>
+<p class="font-caption text-caption text-on-surface-variant opacity-80">hello@crustcraft.ru</p>
+<div class="flex gap-4 mt-2">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="public">public</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="share">share</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-6 text-center max-w-container-max mx-auto">
+<p class="font-caption text-caption text-on-surface-variant opacity-60">© 2024 Crust &amp; Craft Artisanal Pizza. All rights reserved.</p>
+</div>
+</footer>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-[10px]">Menu</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="local_offer">local_offer</span>
+<span class="text-[10px]">Deals</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-[10px]">Saved</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-24 right-6 md:bottom-10 md:right-10 z-40">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined !text-[28px]" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute right-full mr-4 bg-on-surface text-surface px-3 py-1 rounded-lg text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Заказать сейчас</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for smooth scrolling and header appearance
+        let lastScrollTop = 0;
+        const header = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // Add some basic intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pizza-card, section h2, .grid > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
+
+<!DOCTYPE html>
+
+<html class="light" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Конструктор Пиццы | Crust & Craft</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#ffb955",
+                    "on-surface": "#1a1c1c",
+                    "tertiary": "#5b5b5a",
+                    "background": "#f9f9f9",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed": "#410007",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffddb4",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#747373",
+                    "on-tertiary-container": "#fdfaf9",
+                    "on-primary-fixed-variant": "#92001d",
+                    "surface-bright": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#e4e2e1",
+                    "primary-fixed": "#ffdad8",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container": "#eeeeee",
+                    "surface-tint": "#bf0029",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#6b4500",
+                    "inverse-primary": "#ffb3b1",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "surface-container-low": "#f3f3f3",
+                    "on-error-container": "#93000a",
+                    "primary": "#b90027",
+                    "on-surface-variant": "#5d3f3e",
+                    "outline": "#916e6d",
+                    "on-secondary-fixed": "#291800",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-container": "#feae2c",
+                    "on-primary-container": "#fffaf9",
+                    "primary-container": "#e31837",
+                    "inverse-surface": "#2f3131",
+                    "outline-variant": "#e6bdbb",
+                    "surface": "#f9f9f9",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "secondary": "#835500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "stack-sm": "8px",
+                    "container-max": "1280px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "caption": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Literata"],
+                    "headline-lg": ["Literata"],
+                    "headline-md": ["Literata"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pizza-shadow {
+            filter: drop-shadow(0 20px 30px rgba(185, 0, 39, 0.15));
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<nav class="flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">Crust & Craft</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Deals</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rewards</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Locations</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-200 p-2">person</button>
+<div class="relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-200 p-2">shopping_basket</button>
+<span class="absolute top-1 right-1 bg-primary text-on-primary text-[10px] px-1 rounded-full font-bold">2</span>
+</div>
+</div>
+</nav>
+</header>
+<main class="pt-24 pb-32 min-h-screen px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-stack-lg lg:gap-16 items-start">
+<!-- Left Column: Pizza Preview -->
+<div class="md:col-span-6 lg:col-span-7 sticky top-28 flex flex-col items-center justify-center py-stack-lg bg-surface-container-low rounded-xl overflow-hidden min-h-[400px] md:min-h-[600px]">
+<div class="relative group">
+<img class="w-[300px] md:w-[500px] h-auto object-contain transition-transform duration-700 ease-out pizza-shadow hover:rotate-6 scale-100" data-alt="A large, gourmet pepperoni pizza with bubbling melted mozzarella cheese, crispy circular pepperoni slices, and a perfectly browned artisanal crust, presented top-down on a rustic light gray tabletop. The lighting is warm and cinematic, highlighting the glossy textures of the oils and the steam rising from the fresh ingredients. The overall style is clean, modern, and appetizing with high-contrast reds and warm golden tones." id="pizza-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj0j9X58Nr-lZ8ovRwsgGGZe0_cuVIAOQV2-oEiOX9aZK8V2t22rxYSMC6yR1rLwGmRlitP5hH1sEplVF3idJu1ICVm67ts4pOPGKOsv_gDk1OfaqIpKp2WYiJA6pVv4rXt3reOASs7HjSXsH4Jc7rhG6ouXeVVbEqDOspZvHPRbnAl_Rvakpo3XB0SQPv9_Bwu-jFvvspkTbTJdZAbnHdJd_vW589VfpNDXX8E-GrUUbE5RrFDIf1vw" style="transform-origin: center center;"/>
+<!-- Decor elements -->
+<div class="absolute -top-10 -left-10 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">local_pizza</span>
+</div>
+</div>
+<div class="mt-stack-lg text-center">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Пепперони</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Пикантная пепперони, увеличенная порция моцареллы и наш фирменный томатный соус.</p>
+</div>
+</div>
+<!-- Right Column: Controls -->
+<div class="md:col-span-6 lg:col-span-5 flex flex-col gap-stack-lg">
+<!-- Size Selection -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-stack-md uppercase tracking-wider">Выберите размер</h3>
+<div class="flex p-1 bg-surface-container-high rounded-full w-full">
+<button class="size-btn flex-1 py-3 px-4 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest shadow-sm text-primary" data-size="25" onclick="updateSize('sm')">25 см</button>
+<button class="size-btn flex-1 py-3 px-4 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" data-size="30" onclick="updateSize('md')">30 см</button>
+<button class="size-btn flex-1 py-3 px-4 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" data-size="35" onclick="updateSize('lg')">35 см</button>
+</div>
+</section>
+<!-- Dough Selection -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-stack-md uppercase tracking-wider">Выберите тесто</h3>
+<div class="flex p-1 bg-surface-container-high rounded-full w-full">
+<button class="dough-btn flex-1 py-3 px-4 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest shadow-sm text-primary">Традиционное</button>
+<button class="dough-btn flex-1 py-3 px-4 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface">Тонкое</button>
+</div>
+</section>
+<!-- Remove Ingredients -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-stack-md uppercase tracking-wider">Убрать из состава</h3>
+<div class="flex flex-wrap gap-stack-sm">
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-lg border border-outline-variant/30 group">
+<span class="font-body-md text-body-md">Томаты</span>
+<button class="material-symbols-outlined text-[18px] text-on-surface-variant hover:text-error transition-colors">close</button>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-lg border border-outline-variant/30 group">
+<span class="font-body-md text-body-md">Лук</span>
+<button class="material-symbols-outlined text-[18px] text-on-surface-variant hover:text-error transition-colors">close</button>
+</div>
+</div>
+</section>
+<!-- Add Ingredients (Bento style cards) -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-stack-md uppercase tracking-wider">Добавить ингредиенты</h3>
+<div class="grid grid-cols-3 gap-3">
+<!-- Extra Cheese -->
+<button class="flex flex-col items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary hover:shadow-md transition-all group">
+<span class="material-symbols-outlined text-[32px] text-primary group-hover:scale-110 transition-transform">cheer</span>
+<div class="text-center mt-2">
+<p class="text-[12px] font-bold">Сыр</p>
+<p class="text-[11px] text-on-surface-variant">+79 ₽</p>
+</div>
+</button>
+<!-- Jalapeno -->
+<button class="flex flex-col items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary hover:shadow-md transition-all group">
+<span class="material-symbols-outlined text-[32px] text-error group-hover:scale-110 transition-transform">potted_plant</span>
+<div class="text-center mt-2">
+<p class="text-[12px] font-bold">Халапеньо</p>
+<p class="text-[11px] text-on-surface-variant">+59 ₽</p>
+</div>
+</button>
+<!-- Mushrooms -->
+<button class="flex flex-col items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary hover:shadow-md transition-all group">
+<span class="material-symbols-outlined text-[32px] text-tertiary group-hover:scale-110 transition-transform">nutrition</span>
+<div class="text-center mt-2">
+<p class="text-[12px] font-bold">Грибы</p>
+<p class="text-[11px] text-on-surface-variant">+69 ₽</p>
+</div>
+</button>
+<!-- Bacon -->
+<button class="flex flex-col items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary hover:shadow-md transition-all group">
+<span class="material-symbols-outlined text-[32px] text-primary-container group-hover:scale-110 transition-transform">lunch_dining</span>
+<div class="text-center mt-2">
+<p class="text-[12px] font-bold">Бекон</p>
+<p class="text-[11px] text-on-surface-variant">+89 ₽</p>
+</div>
+</button>
+<!-- Olives -->
+<button class="flex flex-col items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary hover:shadow-md transition-all group">
+<span class="material-symbols-outlined text-[32px] text-on-surface group-hover:scale-110 transition-transform">radio_button_checked</span>
+<div class="text-center mt-2">
+<p class="text-[12px] font-bold">Оливки</p>
+<p class="text-[11px] text-on-surface-variant">+59 ₽</p>
+</div>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Pricing Panel -->
+<footer class="fixed bottom-0 w-full z-50 bg-surface/95 backdrop-blur-md border-t border-outline-variant/20 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md flex justify-between items-center h-24">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Итоговая сумма</span>
+<span class="font-headline-md text-headline-md text-primary" id="final-price">595 ₽</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-10 py-4 rounded-full transition-all duration-300 transform active:scale-95 flex items-center gap-2 shadow-lg hover:shadow-primary/20">
+<span>В корзину</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+<script>
+        function updateSize(size) {
+            const pizzaImg = document.getElementById('pizza-preview');
+            const btns = document.querySelectorAll('.size-btn');
+            const priceEl = document.getElementById('final-price');
+            
+            btns.forEach(btn => {
+                btn.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+                btn.classList.add('text-on-surface-variant');
+            });
+
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+            activeBtn.classList.remove('text-on-surface-variant');
+
+            // Visual feedback on the pizza image
+            if(size === 'sm') {
+                pizzaImg.style.transform = 'scale(0.85)';
+                priceEl.innerText = '495 ₽';
+            } else if(size === 'md') {
+                pizzaImg.style.transform = 'scale(1.0)';
+                priceEl.innerText = '595 ₽';
+            } else if(size === 'lg') {
+                pizzaImg.style.transform = 'scale(1.15)';
+                priceEl.innerText = '695 ₽';
+            }
+        }
+
+        // Toggle dough selection styling
+        document.querySelectorAll('.dough-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.dough-btn').forEach(b => {
+                    b.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Корзина | Crust & Craft</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Literata:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e6bdbb;
+            border-radius: 10px;
+        }
+        .active-payment {
+            border-color: #b90027 !important;
+            background-color: #fffaf9 !important;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb955",
+                        "on-surface": "#1a1c1c",
+                        "tertiary": "#5b5b5a",
+                        "background": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed": "#410007",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffddb4",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#747373",
+                        "on-tertiary-container": "#fdfaf9",
+                        "on-primary-fixed-variant": "#92001d",
+                        "surface-bright": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary-fixed": "#ffdad8",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-container": "#eeeeee",
+                        "surface-tint": "#bf0029",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#6b4500",
+                        "inverse-primary": "#ffb3b1",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "surface-container-low": "#f3f3f3",
+                        "on-error-container": "#93000a",
+                        "primary": "#b90027",
+                        "on-surface-variant": "#5d3f3e",
+                        "outline": "#916e6d",
+                        "on-secondary-fixed": "#291800",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-container": "#feae2c",
+                        "on-primary-container": "#fffaf9",
+                        "primary-container": "#e31837",
+                        "inverse-surface": "#2f3131",
+                        "outline-variant": "#e6bdbb",
+                        "surface": "#f9f9f9",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "secondary": "#835500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "stack-sm": "8px",
+                        "container-max": "1280px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Literata"],
+                        "headline-lg": ["Literata"],
+                        "headline-md": ["Literata"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-6 md:px-16 h-20 max-w-7xl mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">Crust & Craft</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Deals</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Rewards</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Locations</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+<span>2</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-20 px-4 md:px-16 max-w-7xl mx-auto">
+<h1 class="font-headline-lg text-headline-lg mb-stack-lg">Оформление заказа</h1>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column: Checkout Form -->
+<div class="lg:col-span-7 space-y-stack-lg">
+<!-- Delivery Info Section -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping">local_shipping</span>
+<h2 class="font-headline-md text-headline-md">Данные доставки</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Ваше имя</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-secondary-container rounded-lg p-3 transition-shadow" placeholder="Александр" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Телефон</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-secondary-container rounded-lg p-3 transition-shadow" placeholder="+7 (___) ___-__-__" type="tel"/>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant px-1">Адрес доставки</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-secondary-container rounded-lg p-3 transition-shadow" placeholder="Улица, дом, квартира" type="text"/>
+</div>
+</div>
+</section>
+<!-- Payment Method Section -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<h2 class="font-headline-md text-headline-md">Способ оплаты</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="payment-option flex items-center justify-between p-4 rounded-lg border-2 border-outline-variant/30 hover:border-primary/50 transition-all active-payment" onclick="selectPayment(this)">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+<span class="font-label-md">Картой онлайн</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="payment-option flex items-center justify-between p-4 rounded-lg border-2 border-outline-variant/30 hover:border-primary/50 transition-all" onclick="selectPayment(this)">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md">Наличными</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0" data-icon="check_circle">check_circle</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Cart Summary -->
+<div class="lg:col-span-5">
+<div class="sticky top-28 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/20">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md">Ваш заказ</h2>
+<span class="text-on-surface-variant font-label-md">2 позиции</span>
+</div>
+<div class="space-y-6 mb-8 max-h-[400px] overflow-y-auto custom-scrollbar pr-2">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution shot of an artisanal pepperoni pizza on a wooden board. The pizza has crispy charred edges, vibrant tomato sauce, melted mozzarella cheese, and spicy pepperoni slices. Soft warm lighting highlights the steam and the texture of the crust. The aesthetic is warm and appetizing, fitting a premium boutique pizzeria." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7XtZcg5Bd2n_1GsgqSdc6S4WjCs8BqQFs0aV49Kq3inNVNC1tXB9guGGopnb5hUvMu-ocdtRJfv39qjYaiDxmqkn4an0gEV7HpH7SMdiaTalttuHAOT_pwsZcQ2HplGmrX9h4IB5KjMdKNUP9cbL1I95a0COKI5LkQZI2q3JerCBCwu8KlCdRdphGQY9e72XCRWEzmmHwIGs23v1VcuYQXI6wTK3RRFCOgFvyI5mHOJdOo-kPKROu6g"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md leading-tight">Пепперони Фреш</h3>
+<span class="font-label-md text-label-md">850 ₽</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mt-1 italic">+ доп. сыр, без лука</p>
+<div class="flex items-center gap-3 mt-2">
+<button class="w-6 h-6 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="text-lg leading-none">-</span>
+</button>
+<span class="text-caption font-caption">1</span>
+<button class="w-6 h-6 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="text-lg leading-none">+</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An overhead studio shot of a rustic Margarita pizza with fresh basil leaves on a white marble tabletop. The lighting is bright and clean, emphasizing the quality of the fresh ingredients like heirloom tomatoes and buffalo mozzarella. The overall style is modern minimalism with tactile warmth, following a light-mode palette with natural red and green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7h0SW1-ZQrq8xpTl70oakiJJqj69dBOJJKnoo22pnSjLmyEVS3BHQfhTgiO_k0ULYf9QLVUEoqgFM2cCqQC9poU4dQykZAwhVQHwb0evoW-Pmya2bm0AD9P9EZUt1TnAmUUYbGxpVYGTTEY_Nla3j6Px1B8qQPHEIFQ57idT0ubfSyULnbRosPKA02nBkkb4iEIDTAtHE9l9hPNdWC3zn_1w6j-gwuQHxtkfWxEquNgzxMbBK67MjQ"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md leading-tight">Маргарита Традиционе</h3>
+<span class="font-label-md text-label-md">720 ₽</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mt-1 italic">Классический рецепт</p>
+<div class="flex items-center gap-3 mt-2">
+<button class="w-6 h-6 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="text-lg leading-none">-</span>
+</button>
+<span class="text-caption font-caption">1</span>
+<button class="w-6 h-6 flex items-center justify-center rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="text-lg leading-none">+</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-3 pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Сумма заказа</span>
+<span>1 570 ₽</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Доставка</span>
+<span class="text-secondary font-bold">Бесплатно</span>
+</div>
+<div class="flex justify-between pt-4">
+<span class="font-headline-md text-headline-md">Итого</span>
+<span class="font-headline-md text-headline-md text-primary">1 570 ₽</span>
+</div>
+</div>
+<button class="w-full mt-8 bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98]">
+                        Оплатить и заказать
+                    </button>
+<p class="text-center text-caption font-caption text-on-surface-variant mt-4">
+                        Нажимая на кнопку, вы соглашаетесь с условиями оферты
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface mt-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-6 md:px-16 py-12 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md text-primary mb-4">Crust & Craft</div>
+<p class="text-caption font-caption text-on-surface-variant">© 2024 Crust & Craft Artisanal Pizza. All rights reserved.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md mb-4 text-on-surface">Компания</h4>
+<ul class="space-y-2">
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">About Us</a></li>
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md mb-4 text-on-surface">Помощь</h4>
+<ul class="space-y-2">
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Contact Us</a></li>
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Nutrition info</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md mb-4 text-on-surface">Юридическая информация</h4>
+<ul class="space-y-2">
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a></li>
+<li><a class="text-caption font-caption text-on-surface-variant hover:underline decoration-secondary transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<script>
+        function selectPayment(element) {
+            // Remove active classes from all options
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('active-payment');
+                const icon = opt.querySelector('[data-icon="check_circle"]');
+                icon.classList.add('opacity-0');
+                icon.style.fontVariationSettings = "'FILL' 0";
+            });
+
+            // Add active classes to selected
+            element.classList.add('active-payment');
+            const activeIcon = element.querySelector('[data-icon="check_circle"]');
+            activeIcon.classList.remove('opacity-0');
+            activeIcon.style.fontVariationSettings = "'FILL' 1";
+        }
+
+        // Simple input formatting for phone (UX touch)
+        const phoneInput = document.querySelector('input[type="tel"]');
+        if(phoneInput) {
+            phoneInput.addEventListener('input', function (e) {
+                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+                e.target.value = !x[2] ? x[1] : '+' + x[1] + ' (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+            });
+        }
+    </script>
+</body></html>
